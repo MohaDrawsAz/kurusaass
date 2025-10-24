@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TokenSelector } from "@/components/TokenSelector";
 import { SettingsModal } from "@/components/SettingsModal";
-import { TokenWithBalance, SwapSettings } from "@shared/schema";
+import { Token, TokenWithBalance, SwapSettings } from "@shared/schema";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -25,7 +25,7 @@ export default function Swap() {
   const { toast } = useToast();
   
   // Fetch tokens from API
-  const { data: tokens = [], isLoading: isLoadingTokens } = useQuery({
+  const { data: tokens = [], isLoading: isLoadingTokens } = useQuery<Token[]>({
     queryKey: ["/api/tokens"],
   });
 
@@ -56,6 +56,7 @@ export default function Swap() {
   const [showSettings, setShowSettings] = useState(false);
   const [settings, setSettings] = useState<SwapSettings | null>(null);
   const [exchangeRate, setExchangeRate] = useState<string>("0");
+  const [isSwapping, setIsSwapping] = useState(false);
 
   // Set default tokens when data loads
   useEffect(() => {
@@ -75,14 +76,15 @@ export default function Swap() {
   // Update settings mutation
   const updateSettingsMutation = useMutation({
     mutationFn: async (newSettings: SwapSettings) => {
-      return await apiRequest("PUT", "/api/settings", {
+      const response = await apiRequest("PUT", "/api/settings", {
         userId: newSettings.userId,
         slippage: newSettings.slippage,
         deadline: newSettings.deadline,
         expertMode: newSettings.expertMode,
       });
+      return await response.json() as SwapSettings;
     },
-    onSuccess: (data) => {
+    onSuccess: (data: SwapSettings) => {
       setSettings(data);
       queryClient.invalidateQueries({ queryKey: ["/api/settings"] });
       toast({
@@ -102,6 +104,12 @@ export default function Swap() {
   // Fetch swap quote when amounts change
   useEffect(() => {
     const fetchQuote = async () => {
+      // Skip quote fetch if we're in the middle of swapping tokens
+      if (isSwapping) {
+        setIsSwapping(false);
+        return;
+      }
+
       if (!fromToken || !toToken || !fromAmount || parseFloat(fromAmount) <= 0) {
         setToAmount("");
         setExchangeRate("0");
@@ -122,7 +130,7 @@ export default function Swap() {
 
     const debounce = setTimeout(fetchQuote, 300);
     return () => clearTimeout(debounce);
-  }, [fromAmount, fromToken, toToken]);
+  }, [fromAmount, fromToken, toToken, isSwapping]);
 
   const handleFromAmountChange = (value: string) => {
     // Only allow valid decimal numbers
@@ -132,10 +140,12 @@ export default function Swap() {
   };
 
   const handleSwapTokens = () => {
+    setIsSwapping(true);
     setFromToken(toToken);
     setToToken(fromToken);
     setFromAmount(toAmount);
     setToAmount(fromAmount);
+    // Exchange rate will be updated by the useEffect when tokens change
   };
 
   const handleRefresh = () => {

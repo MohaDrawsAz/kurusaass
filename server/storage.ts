@@ -113,9 +113,13 @@ export class MemStorage implements IStorage {
   async createToken(insertToken: InsertToken): Promise<Token> {
     const id = randomUUID();
     const token: Token = { 
-      ...insertToken, 
       id,
-      logoUrl: insertToken.logoUrl || null,
+      symbol: insertToken.symbol,
+      name: insertToken.name,
+      address: insertToken.address,
+      decimals: insertToken.decimals ?? 18,
+      logoUrl: insertToken.logoUrl ?? null,
+      chainId: insertToken.chainId ?? 1,
     };
     this.tokens.set(id, token);
     return token;
@@ -130,9 +134,11 @@ export class MemStorage implements IStorage {
     const key = insertSettings.userId || "default";
     const id = randomUUID();
     const settings: SwapSettings = {
-      ...insertSettings,
       id,
-      userId: insertSettings.userId || null,
+      userId: insertSettings.userId ?? null,
+      slippage: insertSettings.slippage ?? "0.50",
+      deadline: insertSettings.deadline ?? 20,
+      expertMode: insertSettings.expertMode ?? false,
     };
     this.settings.set(key, settings);
     return settings;
@@ -143,18 +149,41 @@ export class MemStorage implements IStorage {
     toTokenAddress: string,
     amount: string
   ): Promise<SwapQuote> {
-    // Mock exchange rate: 1 MON = 4 USDC
-    // In a real implementation, this would call a DEX aggregator API
-    const exchangeRate = "4.00";
+    // Mock exchange rate system with proper bidirectional rates
+    // Base rate: 1 unit of token = 4 USDC (for non-USDC tokens)
+    // When swapping TO a non-USDC token, invert the rate
+    
+    const fromToken = await this.getTokenByAddress(fromTokenAddress);
+    const toToken = await this.getTokenByAddress(toTokenAddress);
+    
+    if (!fromToken || !toToken) {
+      throw new Error("Token not found");
+    }
+
+    let exchangeRate: number;
+    
+    // Simple mock logic: USDC is the base currency
+    // Non-USDC tokens are worth 4 USDC each
+    if (fromToken.symbol === "USDC") {
+      // Swapping from USDC to another token: rate is 0.25 (1 USDC = 0.25 of other token)
+      exchangeRate = 0.25;
+    } else if (toToken.symbol === "USDC") {
+      // Swapping from any token to USDC: rate is 4.00 (1 token = 4 USDC)
+      exchangeRate = 4.00;
+    } else {
+      // Swapping between two non-USDC tokens: 1:1 rate for simplicity
+      exchangeRate = 1.00;
+    }
+
     const fromAmount = parseFloat(amount);
-    const toAmount = fromAmount * parseFloat(exchangeRate);
+    const toAmount = fromAmount * exchangeRate;
 
     return {
       fromToken: fromTokenAddress,
       toToken: toTokenAddress,
       fromAmount: amount,
       toAmount: toAmount.toFixed(6),
-      exchangeRate,
+      exchangeRate: exchangeRate.toFixed(2),
       priceImpact: "0.01",
       fee: "0.3",
       route: [fromTokenAddress, toTokenAddress],
