@@ -1,0 +1,208 @@
+BULLZYDRA: Complete Kuru.io Clone Todo List
+1. Project Setup & Core Configuration
+
+ Create Next.js 14+ project (App Router)
+ Integrate shadcn/ui with Tailwind CSS
+ Set up ESLint, Prettier, and Husky for code quality
+ Configure global styles (dark theme, lime green accents, fonts)
+ Set up environment variables for API keys, RPC URLs, etc.
+
+2. UI Components (Exact Kuru.io Match)
+Header & Navigation
+
+ Header with logo, search bar, and navigation links
+ Lite/Pro mode toggle (with visual feedback)
+ Wallet connect button (with dropdown for address, balance, disconnect)
+ More dropdown menu (with all Kuru.io options)
+ Mobile-responsive header and navigation
+
+Swap Interface
+
+ Swap card with input/output fields (exact styling)
+ Token selector (with search, popular tokens, and custom token input)
+ Swap button (with loading state, error handling)
+ Price impact, slippage, and fee display
+ Settings modal (slippage, transaction deadline, expert mode)
+ Transaction confirmation modal (with gas fee, route, and confirm button)
+
+Pro Mode Features
+
+ Discover page (token listings, trending/new tabs, search, filters)
+ Portfolio page (tabs: Portfolio, Liquidity, Open Orders, Claim)
+ Launch page (token creation form with all fields)
+ Liquidity page (vault listings, staking, rewards)
+ Pro Trading Interface (chart, order book, trade history, buy/sell panel)
+
+3. Core Features (Functionality)
+Swap Logic
+
+ Real-time price fetching and display
+ Token approval and allowance checks
+ Swap execution (via smart contract or API)
+ Transaction history and receipts
+ Error handling (insufficient balance, failed tx, etc.)
+
+Chart & Market Data
+
+ Real-time candlestick chart (TradingView or custom)
+ Order book (live buy/sell orders, depth chart)
+ Trade history (recent trades table)
+ Price alerts and notifications
+
+Wallet Integration
+
+ Support for MetaMask, WalletConnect, Coinbase Wallet, etc.
+ Display user balance and token holdings
+ Transaction signing and gas estimation
+
+API & Data
+
+ Integrate free market data API (CoinGecko, DexScreener, etc.)
+ Fetch token lists, prices, and liquidity data
+ WebSocket for real-time updates (order book, prices)
+
+4. Smart Contracts (If Applicable)
+
+ Deploy or fork a DEX smart contract (Uniswap-like or custom)
+ Implement swap, liquidity, and token launch functions
+ Test on testnet before mainnet
+
+5. Testing & Deployment
+
+ Unit and integration tests for all components
+ End-to-end testing (swap flow, wallet connection, etc.)
+ Responsive design testing (mobile, tablet, desktop)
+ Deploy to Vercel/Netlify (frontend) and mainnet (contracts)
+
+6. Final Touches
+
+ Add analytics (user behavior, errors, etc.)
+ SEO optimization (metadata, OpenGraph tags)
+ Documentation (for users and developers)
+
+
+Key Notes for Full Parity with Kuru.io
+
+UI/UX: Match every visual element, animation, and interaction.
+Features: Include all tabs, modals, and settings present in Kuru.io.
+Data: Use real-time APIs for prices, charts, and order books.
+Wallet: Support all major wallets and display balances accurately.
+Responsiveness: Ensure flawless mobile and desktop experience.
+
+
+Next Steps:
+
+Do you want to start with the UI (shadcn components) or the core swap logic?
+Should we prioritize the Lite mode (swap) or Pro mode (trading interface) first?
+Oct 18, 9:22am2/2yesOct 18, 9:23amHere’s your prioritized, step-by-step execution plan to build BULLZYDRA as a full Kuru.io clone, starting with the most critical features and moving to advanced functionality.
+
+BULLZYDRA: Full Kuru.io Clone – Execution Plan
+Phase 1: Project Setup & UI Foundation
+1.1. Project Setup
+
+ Create Next.js 14+ project (App Router)
+ Install and configure shadcn/ui + Tailwind CSS
+ Set up ESLint, Prettier, Husky
+ Configure global styles (dark theme, lime green accents, fonts)
+ Set up environment variables
+
+1.2. Core UI Components (Header & Swap Card)
+
+ Header
+
+Logo, search bar, navigation links
+Lite/Pro toggle (with visual feedback)
+Wallet connect button (dropdown for address, balance, disconnect)
+More dropdown menu (all Kuru.io options)
+
+
+ Swap Card
+
+Input/output fields (exact styling)
+Token selector (search, popular tokens, custom token input)
+Swap button (loading state, error handling)
+Price impact, slippage, fee display
+Settings modal (slippage, transaction deadline, expert mode)
+
+
+
+
+Phase 2: Swap Functionality & Wallet Integration
+2.1. Wallet Connection
+
+ Integrate Wagmi + Web3Modal for wallet connection
+ Support MetaMask, WalletConnect, Coinbase Wallet
+ Display user balance and token holdings
+
+2.2. Swap Logic
+
+ Real-time price fetching (from API or smart contract)
+ Token approval and allowance checks
+ Swap execution (via API or smart contract)
+ Transaction history and receipts
+ Error handling (insufficient balance, failed tx, etc.)
+
+2.3. API Integration
+
+ Integrate free market data API (CoinGecko, DexScreener)
+ Fetch token lists, prices, liquidity data
+
+
+Phase 3: Pro Mode & Advanced Features
+3.1. Pro Mode UI
+
+ Discover Page
+
+Token listings, trending/new tabs, search, filters
+
+
+ Portfolio Page
+
+Tabs: Portfolio, Liquidity, Open Orders, Claim
+
+
+ Launch Page
+
+Token creation form (all fields)
+
+
+ Liquidity Page
+
+Vault listings, staking, rewards
+
+
+ Pro Trading Interface
+
+Real-time candlestick chart (TradingView or custom)
+Order book (live buy/sell orders, depth chart)
+Trade history (recent trades table)
+Buy/sell panel
+
+
+
+3.2. Real-Time Data
+
+ WebSocket for live updates (order book, prices)
+ Price alerts and notifications
+
+
+Phase 4: Smart Contracts (If Needed)
+
+ Deploy or fork a DEX smart contract (Uniswap-like or custom)
+ Implement swap, liquidity, and token launch functions
+ Test on testnet before mainnet
+
+
+Phase 5: Testing & Deployment
+
+ Unit and integration tests for all components
+ End-to-end testing (swap flow, wallet connection, etc.)
+ Responsive design testing (mobile, tablet, desktop)
+ Deploy to Vercel/Netlify (frontend) and mainnet (contracts)
+
+
+Phase 6: Final Touches
+
+ Add analytics (user behavior, errors, etc.)
+ SEO optimization (metadata, OpenGraph tags)
+ Documentation (for users and developers)
